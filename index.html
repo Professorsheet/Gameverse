@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVerse - Game Creator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #15152c;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 22px;
+  background: #25254a;
+}
+
+h1 {
+  color: #a78bfa;
+  font-size: 36px;
+}
+
+.editor {
+  background: #25254a;
+  padding: 22px;
+  margin: 25px auto;
+  border-radius: 18px;
+  max-width: 600px;
+  width: 90%;
+}
+
+input, select {
+  padding: 12px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a78bfa;
+}
+
+#game {
+  margin: 20px auto;
+  width: 90%;
+  max-width: 600px;
+  height: 350px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid white;
+  background: #312e81;
+}
+
+#target {
+  position: absolute;
+  font-size: 45px;
+  background: transparent;
+  padding: 5px;
+  display: none;
+}
+
+#score {
+  font-size: 23px;
+  margin: 15px;
+}
+
+#message {
+  color: #c4b5fd;
+  font-size: 19px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 GameVerse</h1>
+  <p>Your imagination. Your games. Your world!</p>
+</header>
+
+<section class="editor">
+  <h2>✨ Create Your Own Game</h2>
+
+  <input id="gameName" placeholder="Enter your game name">
+
+  <br>
+
+  <label>Choose your character:</label>
+  <select id="character">
+    <option>⭐</option>
+    <option>🐱</option>
+    <option>🐼</option>
+    <option>🐸</option>
+    <option>🚀</option>
+    <option>🦄</option>
+    <option>🐉</option>
+  </select>
+
+  <br>
+
+  <label>Choose your world:</label>
+  <select id="theme">
+    <option value="#312e81">🌌 Space</option>
+    <option value="#166534">🌳 Forest</option>
+    <option value="#0369a1">🌊 Ocean</option>
+    <option value="#9a3412">🌋 Volcano</option>
+    <option value="#831843">🌸 Fantasy</option>
+  </select>
+
+  <br>
+
+  <label>Winning score:</label>
+  <input id="goal" type="number" value="10" min="1" max="100">
+
+  <br><br>
+
+  <button onclick="createGame()">🚀 Create My Game</button>
+</section>
+
+<h2 id="title">My First Game</h2>
+
+<div id="score">Score: 0</div>
+
+<div id="game">
+  <button id="target" onclick="collect()">⭐</button>
+</div>
+
+<p id="message">Create your game to begin!</p>
+
+<button onclick="startGame()">▶ Start Game</button>
+<button onclick="resetGame()">↻ Reset</button>
+
+<script>
+let score = 0;
+let goal = 10;
+let playing = false;
+
+const target = document.getElementById("target");
+const game = document.getElementById("game");
+const message = document.getElementById("message");
+
+function createGame() {
+  const name = document.getElementById("gameName").value;
+  const character = document.getElementById("character").value;
+  const theme = document.getElementById("theme").value;
+
+  goal = Math.max(1, Math.min(100,
+    Number(document.getElementById("goal").value) || 10
+  ));
+
+  document.getElementById("title").textContent =
+    name.trim() || "My First Game";
+
+  game.style.background = theme;
+  target.textContent = character;
+
+  resetGame();
+  message.textContent = "Your game is ready! Press Start Game!";
+}
+
+function startGame() {
+  score = 0;
+  playing = true;
+
+  document.getElementById("score").textContent = "Score: 0";
+  message.textContent = "Find and click your character!";
+  target.style.display = "block";
+
+  moveTarget();
+}
+
+function moveTarget() {
+  if (!playing) return;
+
+  const maxX = game.clientWidth - target.offsetWidth;
+  const maxY = game.clientHeight - target.offsetHeight;
+
+  target.style.left = Math.random() * maxX + "px";
+  target.style.top = Math.random() * maxY + "px";
+}
+
+function collect() {
+  if (!playing) return;
+
+  score++;
+
+  document.getElementById("score").textContent =
+    "Score: " + score;
+
+  if (score >= goal) {
+    playing = false;
+    target.style.display = "none";
+    message.textContent = "🏆 YOU WON! Amazing job!";
+  } else {
+    moveTarget();
+  }
+}
+
+function resetGame() {
+  playing = false;
+  score = 0;
+  target.style.display = "none";
+
+  document.getElementById("score").textContent = "Score: 0";
+  message.textContent = "Press Start Game when you're ready!";
+}
+</script>
+
+</body>
+</html>
